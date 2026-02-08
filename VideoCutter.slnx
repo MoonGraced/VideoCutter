@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="VideoCutter.vcxproj" Id="f780a4f3-0704-4a4c-94c4-d570f84aa48e" />
+</Solution>
