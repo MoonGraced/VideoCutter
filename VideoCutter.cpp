@@ -26,9 +26,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UNREFERENCED_PARAMETER(lpCmdLine);
 
     // TODO: Разместите код здесь.
-    _setmode(_fileno(stdout), _O_U16TEXT);
-    _setmode(_fileno(stdin), _O_U16TEXT);
-    _setmode(_fileno(stderr), _O_U16TEXT);
+    if (_setmode(_fileno(stdout), _O_U16TEXT) == -1 ||
+        _setmode(_fileno(stdin), _O_U16TEXT) == -1 ||
+        _setmode(_fileno(stderr), _O_U16TEXT) == -1) {
+        return -1;
+    }
     // Инициализация глобальных строк
     LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
     LoadStringW(hInstance, IDC_VIDEOCUTTER, szWindowClass, MAX_LOADSTRING);
